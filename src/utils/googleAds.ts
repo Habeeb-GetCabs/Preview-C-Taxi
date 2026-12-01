@@ -14,18 +14,18 @@ declare global {
 }
 
 export const GOOGLE_ADS_TAG_ID = 'AW-333870129';
+export const GOOGLE_ADS_PHONE_CONVERSION_ID = 'AW-333870129/NGyOCOaojbEdELHomZ8B';
+export const GOOGLE_ADS_PHONE_NUMBER = '90892 23344';
 
 /**
  * CONVERSION LABELS CONFIGURATION:
- * Provide the exact Google Ads conversion label string if created in the
- * Google Ads dashboard (e.g. 'AW-333870129/AbCdEfGhIjKlMnOpQr').
- * If a conversion label has not been created yet in the account, leave it empty.
- * The tracker will safely fire custom Google Ads event telemetry without fabricating
- * unverified conversion labels.
+ * Uses the exact Google Ads conversion configuration provided:
+ * - Phone Call Conversion ID: 'AW-333870129/NGyOCOaojbEdELHomZ8B'
+ * - Target Phone Conversion Number: '90892 23344'
  */
 export const GOOGLE_ADS_CONVERSION_LABELS = {
-  // Label for Phone link clicks (tel:)
-  phoneCall: '',
+  // Label for Phone call conversion tracking
+  phoneCall: GOOGLE_ADS_PHONE_CONVERSION_ID,
   // Label for WhatsApp booking link clicks
   whatsAppClick: '',
   // Label for genuine booking form handoff to WhatsApp
@@ -53,7 +53,7 @@ function sendGtag(command: string, actionOrId: string, params?: Record<string, a
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     try {
       window.gtag(command, actionOrId, params);
-    } catch (err) {
+    } catch {
       // Suppress analytics error so core user navigation and links never break
     }
   }
@@ -65,18 +65,11 @@ function sendGtag(command: string, actionOrId: string, params?: Record<string, a
 export function trackPhoneClick(placement: string = 'header') {
   if (!shouldTrack(`phone_${placement}`)) return;
 
-  if (GOOGLE_ADS_CONVERSION_LABELS.phoneCall) {
-    sendGtag('event', 'conversion', {
-      send_to: GOOGLE_ADS_CONVERSION_LABELS.phoneCall,
-      placement,
-    });
-  } else {
-    sendGtag('event', 'phone_call_click', {
-      send_to: GOOGLE_ADS_TAG_ID,
-      placement,
-      phone_number: '+91 90892 23344',
-    });
-  }
+  sendGtag('event', 'conversion', {
+    send_to: GOOGLE_ADS_PHONE_CONVERSION_ID,
+    placement,
+    phone_number: GOOGLE_ADS_PHONE_NUMBER,
+  });
 }
 
 /**
@@ -126,12 +119,18 @@ export function trackBookingHandoff(details?: { serviceType?: string; vehicle?: 
 
 /**
  * Track page view / virtual route view on React single page app
+ * Also re-applies phone conversion configuration so Google's forwarding number
+ * replacement script scans newly rendered DOM elements across SPA route transitions.
  */
 export function trackPageView(pagePath: string, pageTitle?: string) {
   sendGtag('event', 'page_view', {
     send_to: GOOGLE_ADS_TAG_ID,
     page_path: pagePath,
     page_title: pageTitle || document.title,
+  });
+
+  sendGtag('config', GOOGLE_ADS_PHONE_CONVERSION_ID, {
+    phone_conversion_number: GOOGLE_ADS_PHONE_NUMBER,
   });
 }
 

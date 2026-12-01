@@ -1,8 +1,25 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/one-way-taxi", "destination": "/outstation-cabs/", "permanent": true },
+    { "source": "/one-way-taxi/", "destination": "/outstation-cabs/", "permanent": true },
+    { "source": "/oneway-taxi", "destination": "/outstation-cabs/", "permanent": true },
+    { "source": "/oneway-taxi/", "destination": "/outstation-cabs/", "permanent": true },
+    { "source": "/outstation", "destination": "/outstation-cabs/", "permanent": true },
+    { "source": "/outstation/", "destination": "/outstation-cabs/", "permanent": true },
+    { "source": "/local", "destination": "/local-taxi/", "permanent": true },
+    { "source": "/local/", "destination": "/local-taxi/", "permanent": true },
+    { "source": "/call-taxi", "destination": "/local-taxi/", "permanent": true },
+    { "source": "/call-taxi/", "destination": "/local-taxi/", "permanent": true },
+    { "source": "/city-taxi", "destination": "/local-taxi/", "permanent": true },
+    { "source": "/city-taxi/", "destination": "/local-taxi/", "permanent": true },
+    { "source": "/red-taxi", "destination": "/local-taxi/", "permanent": true },
+    { "source": "/red-taxi/", "destination": "/local-taxi/", "permanent": true },
+    { "source": "/airport", "destination": "/airport-taxi/", "permanent": true },
+    { "source": "/airport/", "destination": "/airport-taxi/", "permanent": true },
+    { "source": "/tour", "destination": "/tours/", "permanent": true },
+    { "source": "/tour/", "destination": "/tours/", "permanent": true },
+    { "source": "/tour/:slug", "destination": "/tours/:slug/", "permanent": true }
   ]
 }

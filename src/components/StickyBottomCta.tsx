@@ -43,7 +43,7 @@ export const StickyBottomCta: React.FC<StickyBottomCtaProps> = ({ onOpenBookingM
             aria-label="Call C Taxi Dispatcher"
           >
             <Phone className="w-4 h-4 fill-[#171717] shrink-0" />
-            <span className="truncate">Call: 9089223344</span>
+            <span className="truncate">Call: 90892 23344</span>
           </a>
         </div>
 

@@ -77,9 +77,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPolicy }) => {
 
           {/* Legal & Policy Center (Google Ads Mandatory Compliance) */}
           <div className="space-y-3">
-            <div className="font-bold text-white uppercase tracking-wider text-xs font-heading">
+            <h5 className="font-bold text-white uppercase tracking-wider text-xs font-heading">
               Customer Policy & Terms
-            </div>
+            </h5>
             <ul className="space-y-2">
               <li>
                 <button
@@ -117,9 +117,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPolicy }) => {
 
           {/* Direct Contact & Dispatch */}
           <div className="space-y-4">
-            <div className="font-bold text-white uppercase tracking-wider text-xs font-heading">
+            <h5 className="font-bold text-white uppercase tracking-wider text-xs font-heading">
               24/7 Booking Helpline
-            </div>
+            </h5>
             
             <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 space-y-2.5">
               <a
@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPolicy }) => {
                 className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 text-xs font-semibold"
               >
                 <MessageSquare className="w-4 h-4 fill-emerald-400/20" />
-                <span>Chat on WhatsApp (9089223344)</span>
+                <span>Chat on WhatsApp (90892 23344)</span>
               </a>
 
               <div className="flex items-start gap-2 text-[11px] text-neutral-400 pt-1 border-t border-neutral-800">
@@ -148,7 +148,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPolicy }) => {
 
             <div className="flex items-center gap-2 text-[11px] text-neutral-400">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>CTaxiCab.com — Official Coimbatore Transport</span>
+              <h6 className="text-[11px] font-semibold text-emerald-400 inline">
+                CTaxiCab.com — Official Coimbatore Transport
+              </h6>
             </div>
           </div>
 
@@ -157,7 +159,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPolicy }) => {
         {/* Bottom copyright & attribution */}
         <div className="pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
           <div>
-            © {new Date().getFullYear()} C Taxi. Serving Coimbatore (CTaxiCab.com). All rights reserved.
+            <h6 className="text-[11px] text-neutral-500 font-normal m-0 inline">
+              © {new Date().getFullYear()} C Taxi. Serving Coimbatore (CTaxiCab.com). All rights reserved.
+            </h6>
           </div>
           <div className="flex items-center gap-4 flex-wrap">
             <button

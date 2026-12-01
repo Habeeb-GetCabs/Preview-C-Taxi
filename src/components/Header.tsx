@@ -82,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Phone className="w-4 h-4 fill-[#171717]" />
             <span className="hidden sm:inline">Call: {DISPLAY_PHONE}</span>
-            <span className="sm:hidden font-mono font-bold">9089223344</span>
+            <span className="sm:hidden font-mono font-bold">90892 23344</span>
           </a>
 
           {/* Mobile Menu Hamburger Toggle */}

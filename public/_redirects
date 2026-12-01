@@ -1,3 +1,28 @@
-# Cloudflare Pages SPA Catch-All Rewrite
-/* /index.html 200
+# Consolidated / Legacy URL 301 Redirects (preserving SEO & search intent)
+/one-way-taxi /outstation-cabs/ 301
+/one-way-taxi/ /outstation-cabs/ 301
+/oneway-taxi /outstation-cabs/ 301
+/oneway-taxi/ /outstation-cabs/ 301
+/one-way-cabs /outstation-cabs/ 301
+/one-way-cabs/ /outstation-cabs/ 301
+/outstation /outstation-cabs/ 301
+/outstation/ /outstation-cabs/ 301
+/outstation-taxi /outstation-cabs/ 301
+/outstation-taxi/ /outstation-cabs/ 301
 
+/local /local-taxi/ 301
+/local/ /local-taxi/ 301
+/call-taxi /local-taxi/ 301
+/call-taxi/ /local-taxi/ 301
+/city-taxi /local-taxi/ 301
+/city-taxi/ /local-taxi/ 301
+/red-taxi /local-taxi/ 301
+/red-taxi/ /local-taxi/ 301
+
+/airport /airport-taxi/ 301
+/airport/ /airport-taxi/ 301
+
+/tour /tours/ 301
+/tour/ /tours/ 301
+/tour/:slug /tours/:slug/ 301
+/tour/:slug/ /tours/:slug/ 301

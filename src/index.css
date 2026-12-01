@@ -3,42 +3,85 @@
 :root {
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-charcoal: #171717;
-  --color-warm-ivory: #F5F2EA;
-  --color-pure-white: #FFFFFF;
-  --color-brand-yellow: #FFBF00;
-  --color-brand-yellow-hover: #E5AC00;
-  --color-secondary-grey: #777777;
-  --color-border-subtle: #E5E0D8;
-  --color-whatsapp: #25D366;
+  --surface-canvas: #0B0B0D;
+  --surface-card: #141418;
+  --surface-elevated: #1B1B21;
+  --accent-yellow: #FFBF00;
+  --accent-yellow-hover: #E5AC00;
+  --accent-whatsapp: #25D366;
+  --accent-whatsapp-hover: #20BD5A;
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: #FFFFFF;
-  color: #171717;
-}
+@layer base {
+  html {
+    background-color: #0B0B0D;
+    color: #F4F4F5;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-heading);
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B0B0D;
+    color: #F4F4F5;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #FFBF00;
+    outline-offset: 2px;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom scrollbar */
+/* Native <details> FAQ disclosure styling (0 KB JS) */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Mobile sticky booking bar safe-area spacing */
+.mobile-bar-safe-pad {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .mobile-bar-safe-pad {
+    padding-bottom: 0;
+  }
+}
+
+.safe-bottom-bar {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F2EA;
+  background: #0B0B0D;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D5CEBE;
+  background: #27272A;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B3AA99;
+  background: #3F3F46;
 }

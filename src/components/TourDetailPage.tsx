@@ -215,17 +215,17 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({
                     key={idx}
                     className="p-3.5 rounded-xl bg-[#F5F2EA] border border-[#E5E0D8] space-y-1.5 hover:border-[#FFBF00] transition-colors"
                   >
-                    <div className="font-bold text-[#171717] text-xs sm:text-sm flex items-center gap-1.5">
+                    <h4 className="font-bold text-[#171717] text-xs sm:text-sm flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#FFBF00]" />
                       <span>{spot.name}</span>
-                    </div>
+                    </h4>
                     <p className="text-xs text-[#777777] leading-relaxed">
                       {spot.desc}
                     </p>
                     {spot.timing && (
-                      <div className="text-[11px] text-[#171717] font-mono pt-0.5">
+                      <h6 className="text-[11px] text-[#171717] font-mono pt-0.5 font-normal">
                         ⏱ {spot.timing}
-                      </div>
+                      </h6>
                     )}
                   </div>
                 ))}

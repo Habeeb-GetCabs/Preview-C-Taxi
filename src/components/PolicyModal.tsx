@@ -166,7 +166,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
                 <div className="p-3.5 rounded-xl bg-[#F5F5F2] border border-[#E5E5E0] space-y-2">
                   <div className="flex items-center gap-2 font-bold text-emerald-700">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <span>Free Cancellation Policy</span>
+                    <h6 className="font-bold text-emerald-700 text-xs inline">Free Cancellation Policy</h6>
                   </div>
                   <p className="text-xs text-[#626262]">
                     We understand that travel plans change. You can cancel your trip with zero penalties under the following timelines:
